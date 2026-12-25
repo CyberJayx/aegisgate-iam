@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AegisGate — IAM Risk &amp; Access Governance</title>
+<meta name="description" content="AegisGate: RBAC/ABAC policy evaluation, separation-of-duties and privilege-escalation analysis, access reviews and identity posture scoring. Part of the Aegis Finance Suite by Cyberjay. Synthetic demo data only.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M16 2 L28 7 V16 C28 23 22.5 28 16 30 C9.5 28 4 23 4 16 V7 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M11 21 L16 10 L21 21 M13.2 17 H18.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <p class="brand-name">AegisGate</p>
+      <p class="brand-sub">IAM risk &amp; access governance · Aegis Finance Suite · Cyberjay</p>
+    </div>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#policy">Policy tester</a>
+    <a href="#conflicts">SoD &amp; toxic combos</a>
+    <a href="#paths">Privilege paths</a>
+    <a href="#review">Access review</a>
+    <a href="#posture">Posture</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <h1>Who can actually do what — and who should not be able to?</h1>
+    <p>AegisGate evaluates RBAC/ABAC policies with a full explanation trace, finds
+       separation-of-duties conflicts and toxic permission combinations, traces the shortest
+       privilege-escalation path to admin for every identity, and runs access-review campaigns
+       over stale, orphan and dormant access. Analysis is local and read-only: no identity
+       provider is contacted and nothing is changed.</p>
+    <p class="synthetic-banner" role="note">
+      <strong>Synthetic demo data.</strong> <span id="org-name">Sample organisation</span> is invented,
+      with misconfigurations planted on purpose. Import your own JSON export to analyse it locally —
+      it never leaves this browser tab.
+    </p>
+    <div class="hero-actions">
+      <label class="btn btn-primary" for="import-file">Import organisation JSON</label>
+      <input class="visually-hidden" type="file" id="import-file" accept="application/json,.json">
+      <button class="btn" id="reset-sample" type="button">Reset to sample org</button>
+      <button class="btn" id="export-report" type="button">Export review report (JSON)</button>
+    </div>
+    <p class="import-status" id="import-status" aria-live="polite"></p>
+  </section>
+
+  <section id="dashboard" aria-labelledby="dashboard-h">
+    <h2 id="dashboard-h">Risk dashboard</h2>
+    <div class="stat-grid" id="stat-grid"></div>
+    <div class="chart-grid">
+      <figure class="card">
+        <figcaption>Identity risk distribution (posture score)</figcaption>
+        <div id="chart-risk"></div>
+      </figure>
+      <figure class="card">
+        <figcaption>MFA coverage (enabled accounts)</figcaption>
+        <div id="chart-mfa"></div>
+      </figure>
+      <figure class="card">
+        <figcaption>Admin-tier reachability by department</figcaption>
+        <div id="chart-dept"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="policy" aria-labelledby="policy-h">
+    <h2 id="policy-h">Policy tester <span class="section-sub">RBAC + ABAC, deny-overrides, deny-by-default</span></h2>
+    <div class="card tester">
+      <form id="policy-form">
+        <div class="field">
+          <label for="pt-user">User</label>
+          <select id="pt-user"></select>
+        </div>
+        <div class="field">
+          <label for="pt-action">Action</label>
+          <select id="pt-action"></select>
+        </div>
+        <div class="field">
+          <label for="pt-resource">Resource</label>
+          <input id="pt-resource" type="text" value="payments/transfer" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="pt-hour">Hour of day (0–23)</label>
+          <input id="pt-hour" type="number" min="0" max="23" value="10">
+        </div>
+        <div class="field">
+          <label for="pt-risk">Context risk score (0–100)</label>
+          <input id="pt-risk" type="number" min="0" max="100" value="10">
+        </div>
+        <div class="field checks">
+          <label><input type="checkbox" id="pt-mfa" checked> MFA verified</label>
+          <label><input type="checkbox" id="pt-device" checked> Managed device</label>
+        </div>
+        <button class="btn btn-primary" type="submit">Evaluate</button>
+      </form>
+      <div class="verdict-wrap">
+        <p class="verdict" id="verdict" aria-live="polite">Pick a request and evaluate it.</p>
+        <ol class="trace" id="trace"></ol>
+      </div>
+    </div>
+    <p class="hint">Try: Eli R. creating a payment (retained role after a department move),
+       Kofi N. assigning a role with and without MFA (helpdesk inheritance path),
+       Dana M. deleting audit logs (explicit deny), Amara O. at hour 23 (business-hours condition).</p>
+  </section>
+
+  <section id="conflicts" aria-labelledby="conflicts-h">
+    <h2 id="conflicts-h">Separation of duties &amp; toxic combinations</h2>
+    <div class="card">
+      <h3>SoD conflicts</h3>
+      <div class="table-scroll"><table id="sod-table"></table></div>
+    </div>
+    <div class="card">
+      <h3>Toxic permission combinations</h3>
+      <div class="table-scroll"><table id="toxic-table"></table></div>
+    </div>
+  </section>
+
+  <section id="paths" aria-labelledby="paths-h">
+    <h2 id="paths-h">Privilege-escalation paths to admin</h2>
+    <p class="section-lede">Breadth-first search over the user → group → role → inherited role → permission
+       graph. The shortest chain shows exactly which link to cut. Direct admins are expected;
+       indirect paths (extra hops through groups or inheritance) are the finding.</p>
+    <div class="card">
+      <div class="field inline">
+        <label for="path-user">Show path for</label>
+        <select id="path-user"></select>
+      </div>
+      <div id="path-graph" class="path-graph" role="img" aria-label="Privilege path graph"></div>
+      <p id="path-summary" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <h3>Every identity that can reach admin-tier access</h3>
+      <div class="table-scroll"><table id="paths-table"></table></div>
+    </div>
+  </section>
+
+  <section id="review" aria-labelledby="review-h">
+    <h2 id="review-h">Access-review campaign</h2>
+    <p class="section-lede">Stale grants (unused &gt; 90 days), orphan accounts and dormant enabled
+       accounts, worst first. Certify or revoke each item; progress is derived from decisions.
+       Export the report above when done.</p>
+    <div class="card">
+      <div class="progress-row">
+        <progress id="review-progress" max="100" value="0" aria-label="Review completion"></progress>
+        <span id="review-progress-label">0%</span>
+      </div>
+      <div class="table-scroll"><table id="review-table"></table></div>
+    </div>
+    <div class="card">
+      <h3>Joiner / mover / leaver findings</h3>
+      <div class="table-scroll"><table id="jml-table"></table></div>
+    </div>
+  </section>
+
+  <section id="posture" aria-labelledby="posture-h">
+    <h2 id="posture-h">Identity posture</h2>
+    <p class="section-lede">Risk score 0–100 (higher is worse). Every point is a named factor —
+       expand a row to challenge the score line by line.</p>
+    <div class="card">
+      <div class="table-scroll"><table id="posture-table"></table></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>AegisGate · Aegis Finance Suite · Cyberjay. Defensive, read-only analysis.
+     Zero dependencies, no external assets, works offline from a file.
+     Engine logic in <code>src/engine.js</code>, tested with <code>node --test</code>.</p>
+</footer>
+
+<script src="src/engine.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

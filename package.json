@@ -1,0 +1,10 @@
+{
+  "name": "aegisgate-iam",
+  "private": true,
+  "description": "AegisGate - IAM risk and access governance: RBAC/ABAC policy traces, SoD and toxic-combo detection, privilege paths to admin, standing-admin review. Synthetic sample data only.",
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs",
+    "demo": "node examples/demo.mjs"
+  },
+  "license": "MIT"
+}
