@@ -1,0 +1,875 @@
+{
+    "accessGrants": [
+        {
+            "entitlement": "role-payments-operator",
+            "grantedDaysAgo": 420,
+            "id": "grant-amara-payments",
+            "lastUsedDaysAgo": 1,
+            "tier": "sensitive",
+            "userId": "u-amara"
+        },
+        {
+            "entitlement": "role-payments-approver",
+            "grantedDaysAgo": 600,
+            "id": "grant-ivan-approver",
+            "lastUsedDaysAgo": 2,
+            "tier": "sensitive",
+            "userId": "u-ivan"
+        },
+        {
+            "entitlement": "role-payments-operator (retained after move to Support)",
+            "grantedDaysAgo": 500,
+            "id": "grant-eli-payments",
+            "lastUsedDaysAgo": 140,
+            "tier": "sensitive",
+            "userId": "u-eli"
+        },
+        {
+            "entitlement": "audit export (legacy)",
+            "grantedDaysAgo": 800,
+            "id": "grant-jade-audit-export",
+            "lastUsedDaysAgo": 210,
+            "tier": "standard",
+            "userId": "u-jade"
+        },
+        {
+            "entitlement": "role-deployer",
+            "grantedDaysAgo": 240,
+            "id": "grant-hana-deploy",
+            "lastUsedDaysAgo": 130,
+            "tier": "sensitive",
+            "userId": "u-hana"
+        },
+        {
+            "entitlement": "role-iam-admin",
+            "grantedDaysAgo": 900,
+            "id": "grant-dana-iam",
+            "lastUsedDaysAgo": 1,
+            "tier": "admin",
+            "userId": "u-dana"
+        },
+        {
+            "entitlement": "role-iam-operator",
+            "grantedDaysAgo": 5,
+            "id": "grant-grace-iam",
+            "lastUsedDaysAgo": 1,
+            "tier": "admin",
+            "userId": "u-grace"
+        },
+        {
+            "entitlement": "grp-helpdesk-leads membership",
+            "grantedDaysAgo": 200,
+            "id": "grant-kofi-helpdesk",
+            "lastUsedDaysAgo": 95,
+            "tier": "admin",
+            "userId": "u-kofi"
+        },
+        {
+            "entitlement": "role-ledger-accountant",
+            "grantedDaysAgo": 450,
+            "id": "grant-lena-ledger",
+            "lastUsedDaysAgo": 6,
+            "tier": "sensitive",
+            "userId": "u-lena"
+        }
+    ],
+    "groups": [
+        {
+            "id": "grp-payments-ops",
+            "memberUserIds": [
+                "u-amara",
+                "u-ivan"
+            ],
+            "name": "Payments Operations",
+            "roleIds": [
+                "role-payments-operator"
+            ]
+        },
+        {
+            "id": "grp-helpdesk-leads",
+            "memberUserIds": [
+                "u-kofi"
+            ],
+            "name": "Helpdesk Leads",
+            "roleIds": [
+                "role-support-lead"
+            ]
+        },
+        {
+            "id": "grp-engineering",
+            "memberUserIds": [
+                "u-chidi",
+                "u-hana"
+            ],
+            "name": "Engineering",
+            "roleIds": [
+                "role-deployer"
+            ]
+        }
+    ],
+    "meta": {
+        "name": "Northbridge Pay \u2014 SYNTHETIC DEMO ORGANISATION",
+        "note": "Every person, group, role and grant below is invented for demonstration. No real organisation or customer data. Several misconfigurations are planted on purpose so the detectors have something to find.",
+        "synthetic": true
+    },
+    "permissions": [
+        {
+            "action": "create",
+            "description": "Create a payment instruction",
+            "id": "payments:create",
+            "resource": "payments",
+            "tier": "sensitive"
+        },
+        {
+            "action": "approve",
+            "description": "Approve/release a payment instruction",
+            "id": "payments:approve",
+            "resource": "payments",
+            "tier": "sensitive"
+        },
+        {
+            "action": "read",
+            "description": "View payments",
+            "id": "payments:read",
+            "resource": "payments",
+            "tier": "standard"
+        },
+        {
+            "action": "post",
+            "description": "Post ledger entries",
+            "id": "ledger:post",
+            "resource": "ledger",
+            "tier": "sensitive"
+        },
+        {
+            "action": "reconcile",
+            "description": "Sign off ledger reconciliation",
+            "id": "ledger:reconcile",
+            "resource": "ledger",
+            "tier": "sensitive"
+        },
+        {
+            "action": "read",
+            "description": "View ledger",
+            "id": "ledger:read",
+            "resource": "ledger",
+            "tier": "standard"
+        },
+        {
+            "action": "manage",
+            "description": "Create/edit vendor bank details",
+            "id": "vendors:manage",
+            "resource": "vendors",
+            "tier": "sensitive"
+        },
+        {
+            "action": "read",
+            "description": "View vendors",
+            "id": "vendors:read",
+            "resource": "vendors",
+            "tier": "standard"
+        },
+        {
+            "action": "production",
+            "description": "Deploy to production",
+            "id": "deploy:production",
+            "resource": "deploy",
+            "tier": "sensitive"
+        },
+        {
+            "action": "read",
+            "description": "View deployments",
+            "id": "deploy:read",
+            "resource": "deploy",
+            "tier": "standard"
+        },
+        {
+            "action": "read",
+            "description": "Read production secrets",
+            "id": "secrets:read",
+            "resource": "secrets",
+            "tier": "sensitive"
+        },
+        {
+            "action": "create-user",
+            "description": "Create identities",
+            "id": "iam:create-user",
+            "resource": "iam",
+            "tier": "admin"
+        },
+        {
+            "action": "assign-role",
+            "description": "Assign roles to identities",
+            "id": "iam:assign-role",
+            "resource": "iam",
+            "tier": "admin"
+        },
+        {
+            "action": "read",
+            "description": "View IAM configuration",
+            "id": "iam:read",
+            "resource": "iam",
+            "tier": "standard"
+        },
+        {
+            "action": "read",
+            "description": "View audit logs",
+            "id": "audit:read",
+            "resource": "audit",
+            "tier": "standard"
+        },
+        {
+            "action": "delete",
+            "description": "Delete audit logs (nobody should hold this)",
+            "id": "audit:delete",
+            "resource": "audit",
+            "tier": "admin"
+        },
+        {
+            "action": "read",
+            "description": "View customer records",
+            "id": "customers:read",
+            "resource": "customers",
+            "tier": "standard"
+        },
+        {
+            "action": "update",
+            "description": "Update support tickets",
+            "id": "tickets:update",
+            "resource": "tickets",
+            "tier": "standard"
+        },
+        {
+            "action": "assign",
+            "description": "Assign support tickets",
+            "id": "tickets:assign",
+            "resource": "tickets",
+            "tier": "standard"
+        }
+    ],
+    "policies": [
+        {
+            "actions": [
+                "create",
+                "read"
+            ],
+            "conditions": {
+                "allowedDepartments": [
+                    "Payments",
+                    "Treasury"
+                ],
+                "businessHoursOnly": true,
+                "managedDeviceRequired": true,
+                "mfaRequired": true
+            },
+            "effect": "allow",
+            "id": "pol-payments-create",
+            "name": "Payments operators may create payments in-hours with MFA on a managed device",
+            "resources": [
+                "payments/*"
+            ],
+            "subjects": {
+                "roleIds": [
+                    "role-payments-operator"
+                ]
+            }
+        },
+        {
+            "actions": [
+                "approve",
+                "read"
+            ],
+            "conditions": {
+                "businessHoursOnly": true,
+                "managedDeviceRequired": true,
+                "maxContextRisk": 60,
+                "mfaRequired": true
+            },
+            "effect": "allow",
+            "id": "pol-payments-approve",
+            "name": "Approvers may approve payments with MFA on a managed device",
+            "resources": [
+                "payments/*"
+            ],
+            "subjects": {
+                "roleIds": [
+                    "role-payments-approver"
+                ]
+            }
+        },
+        {
+            "actions": [
+                "create-user",
+                "assign-role",
+                "read"
+            ],
+            "conditions": {
+                "managedDeviceRequired": true,
+                "mfaRequired": true
+            },
+            "effect": "allow",
+            "id": "pol-iam-admin",
+            "name": "IAM roles may administer identities with MFA on a managed device",
+            "resources": [
+                "iam/*"
+            ],
+            "subjects": {
+                "roleIds": [
+                    "role-iam-admin",
+                    "role-iam-operator"
+                ]
+            }
+        },
+        {
+            "actions": [
+                "production",
+                "read"
+            ],
+            "conditions": {
+                "managedDeviceRequired": true,
+                "mfaRequired": true
+            },
+            "effect": "allow",
+            "id": "pol-engineering",
+            "name": "Engineering may deploy and read secrets with MFA",
+            "resources": [
+                "deploy/*",
+                "secrets/*"
+            ],
+            "subjects": {
+                "departments": [
+                    "Engineering"
+                ]
+            }
+        },
+        {
+            "actions": [
+                "post",
+                "reconcile",
+                "read",
+                "manage"
+            ],
+            "conditions": {
+                "businessHoursOnly": true,
+                "mfaRequired": true
+            },
+            "effect": "allow",
+            "id": "pol-finance-ledger",
+            "name": "Finance may work the ledger and vendors in-hours with MFA",
+            "resources": [
+                "ledger/*",
+                "vendors/*",
+                "payments/*"
+            ],
+            "subjects": {
+                "departments": [
+                    "Finance"
+                ]
+            }
+        },
+        {
+            "actions": [
+                "read",
+                "update",
+                "assign"
+            ],
+            "conditions": {
+                "mfaRequired": true
+            },
+            "effect": "allow",
+            "id": "pol-support",
+            "name": "Support may read customers and work tickets",
+            "resources": [
+                "customers/*",
+                "tickets/*"
+            ],
+            "subjects": {
+                "departments": [
+                    "Support"
+                ]
+            }
+        },
+        {
+            "actions": [
+                "read"
+            ],
+            "conditions": {
+                "mfaRequired": true
+            },
+            "effect": "allow",
+            "id": "pol-audit-read",
+            "name": "Auditors and IAM admins may read audit logs",
+            "resources": [
+                "audit/*"
+            ],
+            "subjects": {
+                "roleIds": [
+                    "role-auditor",
+                    "role-iam-admin"
+                ]
+            }
+        },
+        {
+            "actions": [
+                "delete"
+            ],
+            "conditions": {},
+            "effect": "deny",
+            "id": "pol-deny-audit-delete",
+            "name": "Nobody may delete audit logs",
+            "resources": [
+                "audit/*"
+            ],
+            "subjects": {
+                "everyone": true
+            }
+        },
+        {
+            "actions": [
+                "*"
+            ],
+            "conditions": {},
+            "effect": "deny",
+            "id": "pol-deny-contractor-sensitive",
+            "name": "Contractors are denied sensitive money/secret resources",
+            "resources": [
+                "payments/*",
+                "secrets/*",
+                "ledger/*"
+            ],
+            "subjects": {
+                "employmentStatuses": [
+                    "contractor"
+                ]
+            }
+        }
+    ],
+    "roles": [
+        {
+            "department": "Payments",
+            "id": "role-payments-operator",
+            "inheritsRoleIds": [],
+            "name": "Payments Operator",
+            "permissionIds": [
+                "payments:create",
+                "payments:read"
+            ]
+        },
+        {
+            "department": "Finance",
+            "id": "role-payments-approver",
+            "inheritsRoleIds": [],
+            "name": "Payments Approver",
+            "permissionIds": [
+                "payments:approve",
+                "payments:read"
+            ]
+        },
+        {
+            "department": "Finance",
+            "id": "role-finance-viewer",
+            "inheritsRoleIds": [],
+            "name": "Finance Viewer",
+            "permissionIds": [
+                "ledger:read",
+                "payments:read"
+            ]
+        },
+        {
+            "department": "Finance",
+            "id": "role-ledger-accountant",
+            "inheritsRoleIds": [],
+            "name": "Ledger Accountant",
+            "permissionIds": [
+                "ledger:post",
+                "ledger:reconcile",
+                "ledger:read"
+            ]
+        },
+        {
+            "department": "Finance",
+            "id": "role-vendor-manager",
+            "inheritsRoleIds": [],
+            "name": "Vendor Manager",
+            "permissionIds": [
+                "vendors:manage",
+                "vendors:read"
+            ]
+        },
+        {
+            "department": "Engineering",
+            "id": "role-deployer",
+            "inheritsRoleIds": [],
+            "name": "Production Deployer",
+            "permissionIds": [
+                "deploy:production",
+                "deploy:read"
+            ]
+        },
+        {
+            "department": "Engineering",
+            "id": "role-secrets-reader",
+            "inheritsRoleIds": [],
+            "name": "Secrets Reader",
+            "permissionIds": [
+                "secrets:read"
+            ]
+        },
+        {
+            "department": "IT",
+            "id": "role-iam-operator",
+            "inheritsRoleIds": [],
+            "name": "IAM Operator",
+            "permissionIds": [
+                "iam:assign-role",
+                "iam:read"
+            ]
+        },
+        {
+            "department": "IT",
+            "id": "role-iam-admin",
+            "inheritsRoleIds": [
+                "role-iam-operator"
+            ],
+            "name": "IAM Administrator",
+            "permissionIds": [
+                "iam:create-user",
+                "iam:assign-role",
+                "iam:read",
+                "audit:read"
+            ]
+        },
+        {
+            "department": "Support",
+            "id": "role-support-agent",
+            "inheritsRoleIds": [],
+            "name": "Support Agent",
+            "permissionIds": [
+                "customers:read",
+                "tickets:update"
+            ]
+        },
+        {
+            "department": "Support",
+            "id": "role-support-lead",
+            "inheritsRoleIds": [
+                "role-iam-operator"
+            ],
+            "name": "Support Lead (planted misconfiguration: inherits IAM Operator)",
+            "permissionIds": [
+                "tickets:assign"
+            ]
+        },
+        {
+            "department": "Risk",
+            "id": "role-auditor",
+            "inheritsRoleIds": [],
+            "name": "Auditor (read-only)",
+            "permissionIds": [
+                "audit:read",
+                "ledger:read",
+                "payments:read"
+            ]
+        }
+    ],
+    "sodRules": [
+        {
+            "id": "sod-maker-checker",
+            "leftPermissionIds": [
+                "payments:create"
+            ],
+            "name": "Maker-checker: create vs approve payments",
+            "rationale": "Dual control over money movement.",
+            "rightPermissionIds": [
+                "payments:approve"
+            ],
+            "severity": "critical"
+        },
+        {
+            "id": "sod-ledger",
+            "leftPermissionIds": [
+                "ledger:post"
+            ],
+            "name": "Ledger: post vs reconcile",
+            "rationale": "Reconciliation must independently catch posting errors or fraud.",
+            "rightPermissionIds": [
+                "ledger:reconcile"
+            ],
+            "severity": "high"
+        },
+        {
+            "id": "sod-vendor-pay",
+            "leftPermissionIds": [
+                "vendors:manage"
+            ],
+            "name": "Vendors vs payment approval",
+            "rationale": "Prevents fictitious-vendor payment fraud.",
+            "rightPermissionIds": [
+                "payments:approve"
+            ],
+            "severity": "high"
+        },
+        {
+            "id": "sod-iam-audit",
+            "leftPermissionIds": [
+                "iam:assign-role"
+            ],
+            "name": "IAM administration vs audit deletion",
+            "rationale": "Privilege changes must leave an undeletable trail.",
+            "rightPermissionIds": [
+                "audit:delete"
+            ],
+            "severity": "critical"
+        }
+    ],
+    "users": [
+        {
+            "accountEnabled": true,
+            "department": "Payments",
+            "deviceManaged": true,
+            "displayName": "Amara O.",
+            "employmentStatus": "active",
+            "id": "u-amara",
+            "joinedDaysAgo": 420,
+            "lastLoginDaysAgo": 1,
+            "managerId": "u-ivan",
+            "mfa": {
+                "enabled": true,
+                "methods": [
+                    "authenticator-app",
+                    "security-key"
+                ]
+            },
+            "roleIds": [
+                "role-payments-operator"
+            ]
+        },
+        {
+            "accountEnabled": true,
+            "department": "Finance",
+            "deviceManaged": true,
+            "displayName": "Ben K.",
+            "employmentStatus": "active",
+            "id": "u-ben",
+            "joinedDaysAgo": 610,
+            "lastLoginDaysAgo": 2,
+            "managerId": "u-ivan",
+            "mfa": {
+                "enabled": true,
+                "methods": [
+                    "authenticator-app"
+                ]
+            },
+            "roleIds": [
+                "role-payments-approver",
+                "role-finance-viewer"
+            ]
+        },
+        {
+            "accountEnabled": true,
+            "department": "Engineering",
+            "deviceManaged": true,
+            "displayName": "Chidi E.",
+            "employmentStatus": "active",
+            "id": "u-chidi",
+            "joinedDaysAgo": 300,
+            "lastLoginDaysAgo": 1,
+            "managerId": "u-dana",
+            "mfa": {
+                "enabled": true,
+                "methods": [
+                    "authenticator-app"
+                ]
+            },
+            "roleIds": [
+                "role-deployer",
+                "role-secrets-reader"
+            ]
+        },
+        {
+            "accountEnabled": true,
+            "department": "IT",
+            "deviceManaged": true,
+            "displayName": "Dana M.",
+            "employmentStatus": "active",
+            "id": "u-dana",
+            "joinedDaysAgo": 900,
+            "lastLoginDaysAgo": 1,
+            "managerId": "u-ivan",
+            "mfa": {
+                "enabled": true,
+                "methods": [
+                    "security-key"
+                ]
+            },
+            "roleIds": [
+                "role-iam-admin"
+            ]
+        },
+        {
+            "accountEnabled": true,
+            "department": "Support",
+            "deviceManaged": true,
+            "displayName": "Eli R.",
+            "employmentStatus": "active",
+            "id": "u-eli",
+            "joinedDaysAgo": 500,
+            "lastLoginDaysAgo": 3,
+            "managerId": "u-jade",
+            "mfa": {
+                "enabled": true,
+                "methods": [
+                    "authenticator-app"
+                ]
+            },
+            "previousDepartment": "Payments",
+            "roleIds": [
+                "role-payments-operator",
+                "role-support-agent"
+            ]
+        },
+        {
+            "accountEnabled": true,
+            "department": "Finance",
+            "deviceManaged": false,
+            "displayName": "Femi A.",
+            "employmentStatus": "leaver",
+            "id": "u-femi",
+            "joinedDaysAgo": 700,
+            "lastLoginDaysAgo": 12,
+            "managerId": "u-ivan",
+            "mfa": {
+                "enabled": true,
+                "methods": [
+                    "sms"
+                ]
+            },
+            "roleIds": [
+                "role-finance-viewer"
+            ]
+        },
+        {
+            "accountEnabled": true,
+            "department": "IT",
+            "deviceManaged": true,
+            "displayName": "Grace L.",
+            "employmentStatus": "active",
+            "id": "u-grace",
+            "joinedDaysAgo": 5,
+            "lastLoginDaysAgo": 1,
+            "managerId": "u-dana",
+            "mfa": {
+                "enabled": true,
+                "methods": [
+                    "authenticator-app"
+                ]
+            },
+            "roleIds": [
+                "role-iam-operator"
+            ]
+        },
+        {
+            "accountEnabled": true,
+            "contractEndedDaysAgo": 21,
+            "department": "Engineering",
+            "deviceManaged": false,
+            "displayName": "Hana S.",
+            "employmentStatus": "contractor",
+            "id": "u-hana",
+            "joinedDaysAgo": 240,
+            "lastLoginDaysAgo": 130,
+            "managerId": "u-dana",
+            "mfa": {
+                "enabled": false,
+                "methods": []
+            },
+            "roleIds": [
+                "role-deployer"
+            ]
+        },
+        {
+            "accountEnabled": true,
+            "department": "Treasury",
+            "deviceManaged": true,
+            "displayName": "Ivan P.",
+            "employmentStatus": "active",
+            "id": "u-ivan",
+            "joinedDaysAgo": 1100,
+            "lastLoginDaysAgo": 1,
+            "managerId": "u-jade",
+            "mfa": {
+                "enabled": true,
+                "methods": [
+                    "authenticator-app",
+                    "passkey"
+                ]
+            },
+            "roleIds": [
+                "role-payments-operator",
+                "role-payments-approver"
+            ]
+        },
+        {
+            "accountEnabled": true,
+            "department": "Risk",
+            "deviceManaged": true,
+            "displayName": "Jade T.",
+            "employmentStatus": "active",
+            "id": "u-jade",
+            "joinedDaysAgo": 800,
+            "lastLoginDaysAgo": 4,
+            "managerId": null,
+            "mfa": {
+                "enabled": true,
+                "methods": [
+                    "authenticator-app",
+                    "security-key"
+                ]
+            },
+            "roleIds": [
+                "role-auditor"
+            ]
+        },
+        {
+            "accountEnabled": true,
+            "department": "Support",
+            "deviceManaged": true,
+            "displayName": "Kofi N.",
+            "employmentStatus": "active",
+            "id": "u-kofi",
+            "joinedDaysAgo": 380,
+            "lastLoginDaysAgo": 2,
+            "managerId": "u-jade",
+            "mfa": {
+                "enabled": true,
+                "methods": [
+                    "authenticator-app"
+                ]
+            },
+            "roleIds": [
+                "role-support-agent"
+            ]
+        },
+        {
+            "accountEnabled": true,
+            "department": "Finance",
+            "deviceManaged": true,
+            "displayName": "Lena V.",
+            "employmentStatus": "active",
+            "id": "u-lena",
+            "joinedDaysAgo": 450,
+            "lastLoginDaysAgo": 6,
+            "managerId": "u-ivan",
+            "mfa": {
+                "enabled": true,
+                "methods": [
+                    "authenticator-app"
+                ]
+            },
+            "roleIds": [
+                "role-ledger-accountant",
+                "role-vendor-manager"
+            ]
+        }
+    ]
+}
